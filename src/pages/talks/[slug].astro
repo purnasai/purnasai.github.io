@@ -1,0 +1,67 @@
+---
+// Paper notes keep their old /talks/<name> addresses.
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { formatDate, getNotesNewestFirst, readingMinutes, type Note } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const notes = await getNotesNewestFirst();
+  return notes.map((note) => ({ params: { slug: note.id }, props: { note } }));
+}
+
+interface Props {
+  note: Note;
+}
+
+const { note } = Astro.props;
+const { Content } = await render(note);
+---
+
+<Base title={note.data.title} description={note.data.description} image={note.data.image} type="article" publishedAt={note.data.date}>
+  <article class="container">
+    <header class="note-header">
+      <p class="note-header__kicker"><a href="/paper-notes/">Paper notes</a></p>
+      <h1>{note.data.title}</h1>
+      <p class="meta">
+        <time datetime={note.data.date.toISOString()}>{formatDate(note.data.date)}</time>{' · '}{readingMinutes(note.body)} min read
+      </p>
+    </header>
+    <div class="prose">
+      <Content />
+    </div>
+    <p class="note-back"><a class="text-link-arrow" href="/paper-notes/">← All paper notes</a></p>
+  </article>
+</Base>
+
+<style>
+  .note-header {
+    padding: 3.5rem 0 1.5rem;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .note-header__kicker {
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin: 0 0 0.6rem;
+  }
+
+  .note-header__kicker a {
+    text-decoration: none;
+  }
+
+  .note-header h1 {
+    font-size: clamp(1.8rem, 4vw, 2.3rem);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin: 0 0 0.75rem;
+  }
+
+  .note-header .meta {
+    margin: 0;
+  }
+
+  .note-back {
+    margin-top: 3rem;
+  }
+</style>

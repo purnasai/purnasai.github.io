@@ -1,0 +1,26 @@
+---
+// Layout for the pages written in Markdown (Work, Projects, Resume).
+import Base from './Base.astro';
+
+interface Props {
+  frontmatter: {
+    title: string;
+    description?: string;
+    intro?: string;
+  };
+}
+
+const { frontmatter } = Astro.props;
+---
+
+<Base title={frontmatter.title} description={frontmatter.description}>
+  <div class="container">
+    <header class="page-header">
+      <h1>{frontmatter.title}</h1>
+      {frontmatter.intro && <p>{frontmatter.intro}</p>}
+    </header>
+    <div class="prose">
+      <slot />
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import EntryList from '../components/EntryList.astro';
+import { getNotesNewestFirst, noteUrl } from '../lib/content';
+
+const notes = await getNotesNewestFirst();
+---
+
+<Base title="Paper notes" description="Short notes on research papers: CLIP, DINOv2, MarkupLM, ImageBind, TryOnDiffusion and more.">
+  <div class="container">
+    <header class="page-header">
+      <h1>Paper notes</h1>
+      <p>Short notes on papers I read in 2023, mostly vision and multimodal models.</p>
+    </header>
+    <EntryList
+      entries={notes.map((note) => ({ url: noteUrl(note), title: note.data.title, date: note.data.date, description: note.data.description }))}
+    />
+  </div>
+</Base>

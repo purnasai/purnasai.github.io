@@ -1,0 +1,107 @@
+---
+import { getSeriesParts, postUrl, shortTitle } from '../lib/content';
+import { seriesShortLabels, seriesTracks } from '../lib/site';
+
+interface Props {
+  currentPart?: number;
+}
+
+const { currentPart } = Astro.props;
+const seriesParts = await getSeriesParts();
+const partByNumber = new Map(seriesParts.map((post) => [post.data.series?.part, post]));
+---
+
+<div class="series-grid">
+  {
+    seriesTracks.map((track) => (
+      <section class="series-track" aria-label={track.track}>
+        <h3 class="series-track__name">{track.track}</h3>
+        <ol class="series-track__parts">
+          {track.parts.map((partNumber) => {
+            const post = partByNumber.get(partNumber);
+            if (!post) return null;
+            const isCurrent = partNumber === currentPart;
+            return (
+              <li>
+                <a class:list={['series-part', { 'series-part--current': isCurrent }]} href={postUrl(post)} aria-current={isCurrent ? 'page' : undefined}>
+                  <span class="series-part__number">
+                    {partNumber} · {seriesShortLabels[partNumber]}
+                  </span>
+                  <span class="series-part__title">{shortTitle(post.data.title)}</span>
+                </a>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+    ))
+  }
+</div>
+
+<style>
+  .series-grid {
+    display: grid;
+    grid-template-columns: 3fr 3fr 1.15fr;
+    gap: 1rem;
+  }
+
+  .series-track__name {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin: 0 0 0.5rem;
+  }
+
+  .series-track__parts {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .series-part {
+    display: block;
+    height: 100%;
+    padding: 0.7rem 0.85rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    text-decoration: none;
+    transition: border-color 0.15s ease;
+  }
+
+  .series-part:hover {
+    border-color: var(--accent);
+  }
+
+  .series-part--current {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .series-part__number {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .series-part__title {
+    display: block;
+    color: var(--text);
+    font-size: 0.92rem;
+    font-weight: 550;
+    line-height: 1.35;
+    margin-top: 0.15rem;
+  }
+
+  @media (max-width: 760px) {
+    .series-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,318 @@
+---
+import Base from '../layouts/Base.astro';
+import EntryList from '../components/EntryList.astro';
+import SeriesGrid from '../components/SeriesGrid.astro';
+import { getPostsNewestFirst, postUrl } from '../lib/content';
+import { site, socialLinks } from '../lib/site';
+
+const posts = await getPostsNewestFirst();
+const otherRecentPosts = posts.filter((post) => !post.data.series).slice(0, 3);
+
+const workHighlights = [
+  {
+    organisation: 'DataWeave',
+    role: 'Senior Data Scientist',
+    period: '2025 – now',
+    summary: 'Web intelligence: promo extraction, text-to-SQL insights, a crawl-operations agent, and R&D on self-healing extraction.',
+  },
+  {
+    organisation: 'Soulpage IT Solutions',
+    role: 'Intern → Senior Data Scientist',
+    period: '2019 – 2025',
+    summary: 'One of four founding data scientists. Two no-code AI products, and document AI, vision and LLM systems for clients.',
+  },
+];
+
+const featuredProjects = [
+  {
+    name: 'PathMemory',
+    href: 'https://github.com/purnasai/pathmemory',
+    summary: 'Graph memory for browser agents: reuse learned routes, and find another when a link disappears.',
+  },
+  {
+    name: 'ToxicFlow',
+    href: 'https://github.com/purnasai/toxicflow',
+    summary: 'Finds where multi-agent MCP setups can leak private data, and plans the least disruptive fix.',
+  },
+  {
+    name: 'DINOv2 retrieval',
+    href: 'https://github.com/purnasai/Dino_V2',
+    summary: 'DINOv2 features for classification, PCA visualisation and image search. 200+ stars.',
+  },
+];
+---
+
+<Base>
+  <div class="container container--wide">
+    <section class="intro">
+      <img class="intro__photo" src={site.photo} alt="Purnasai Gudikandula" width="148" height="148" />
+      <div>
+        <h1 class="intro__name">{site.name}</h1>
+        <p class="intro__tagline">{site.tagline}</p>
+        <p class="intro__bio">
+          I'm a Senior Data Scientist at <a href="https://dataweave.com/">DataWeave</a> in Bengaluru, working on web intelligence:
+          getting structured data out of large, changing websites, noticing when a site changes, and repairing the extraction
+          without letting wrong data slip through. Before that I spent six years at <a href="https://soulpageit.com/">Soulpage IT Solutions</a>,
+          where I joined as one of the first four data scientists.
+        </p>
+        <ul class="intro__links">
+          {
+            socialLinks.map((link) => (
+              <li>
+                <a href={link.href}>{link.label}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <section class="series" aria-labelledby="series-title">
+      <div class="series__heading">
+        <div>
+          <p class="series__kicker">A 7-part series · 2026</p>
+          <h2 id="series-title">Machines That Read the Web</h2>
+          <p class="series__summary">
+            The system I have been building: it learns extraction rules for websites it has never seen, checks them before trusting
+            them, notices when they quietly break, and heals them.
+          </p>
+        </div>
+        <a class="text-link-arrow" href="/compile-once-read-forever/">Start with part 1 →</a>
+      </div>
+      <SeriesGrid />
+    </section>
+
+    <div class="two-column">
+      <section>
+        <h2 class="section-title">More writing</h2>
+        <EntryList
+          entries={otherRecentPosts.map((post) => ({ url: postUrl(post), title: post.data.title, date: post.data.date }))}
+          showDescriptions={false}
+        />
+        <p><a class="text-link-arrow" href="/writing/">All writing →</a></p>
+      </section>
+
+      <section>
+        <h2 class="section-title">Work</h2>
+        <ul class="work-list">
+          {
+            workHighlights.map((job) => (
+              <li>
+                <div class="work-list__top">
+                  <strong>{job.organisation}</strong>
+                  <span class="meta">{job.period}</span>
+                </div>
+                <div class="meta">{job.role}</div>
+                <p>{job.summary}</p>
+              </li>
+            ))
+          }
+        </ul>
+        <p><a class="text-link-arrow" href="/work/">More about my work →</a></p>
+      </section>
+    </div>
+
+    <section>
+      <h2 class="section-title">Open source</h2>
+      <ul class="project-cards">
+        {
+          featuredProjects.map((project) => (
+            <li>
+              <a class="project-card" href={project.href}>
+                <strong>{project.name}</strong>
+                <span>{project.summary}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <p><a class="text-link-arrow" href="/projects/">All projects →</a></p>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .intro {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 2.25rem;
+    align-items: start;
+    padding: 4rem 0 1rem;
+  }
+
+  .intro__photo {
+    width: 148px;
+    height: 148px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid var(--border);
+  }
+
+  .intro__name {
+    font-size: clamp(2rem, 4.5vw, 2.75rem);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    margin: 0.25rem 0 0.5rem;
+  }
+
+  .intro__tagline {
+    font-size: 1.3rem;
+    font-weight: 500;
+    color: var(--accent);
+    margin: 0 0 1rem;
+  }
+
+  .intro__bio {
+    color: var(--text-muted);
+    max-width: 42rem;
+    margin: 0 0 1.25rem;
+  }
+
+  .intro__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .intro__links a {
+    display: inline-block;
+    font-size: 0.88rem;
+    padding: 0.25rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .intro__links a:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .series {
+    margin-top: 3.5rem;
+    padding: 1.75rem;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: linear-gradient(180deg, var(--accent-soft), transparent 70%);
+  }
+
+  .series__heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 1rem 2rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+  }
+
+  .series__kicker {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin: 0;
+  }
+
+  .series h2 {
+    font-size: 1.6rem;
+    letter-spacing: -0.02em;
+    margin: 0.2rem 0 0.4rem;
+  }
+
+  .series__summary {
+    color: var(--text-muted);
+    margin: 0;
+    max-width: 38rem;
+  }
+
+  .two-column {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 3rem;
+  }
+
+  .work-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .work-list li {
+    padding: 1rem 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .work-list li:last-child {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .work-list__top {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .work-list p {
+    margin: 0.35rem 0 0;
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  .project-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    list-style: none;
+    margin: 0 0 0.5rem;
+    padding: 0;
+  }
+
+  .project-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    height: 100%;
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .project-card:hover {
+    border-color: var(--accent);
+  }
+
+  .project-card span {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    line-height: 1.55;
+  }
+
+  @media (max-width: 760px) {
+    .intro {
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      padding-top: 2.5rem;
+    }
+
+    .intro__photo {
+      width: 112px;
+      height: 112px;
+    }
+
+    .series {
+      padding: 1.25rem;
+    }
+
+    .two-column,
+    .project-cards {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

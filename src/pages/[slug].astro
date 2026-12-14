@@ -1,0 +1,114 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import SeriesGrid from '../components/SeriesGrid.astro';
+import { formatDate, getPostsNewestFirst, readingMinutes, type Post } from '../lib/content';
+
+export async function getStaticPaths() {
+  const posts = await getPostsNewestFirst();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const publishedYear = post.data.date.getFullYear();
+const isEarlyPost = publishedYear < 2023;
+---
+
+<Base title={post.data.title} description={post.data.description} image={post.data.image} type="article" publishedAt={post.data.date}>
+  <article class="container">
+    <header class="post-header">
+      {
+        post.data.series && (
+          <p class="post-header__series">
+            Part {post.data.series.part} of 7 · <a href="/writing/#series">{post.data.series.name}</a>
+          </p>
+        )
+      }
+      <h1>{post.data.title}</h1>
+      <p class="meta">
+        <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>{' · '}{readingMinutes(post.body)} min read
+      </p>
+      {
+        post.data.tags.length > 0 && (
+          <ul class="tag-list">
+            {post.data.tags.map((tag) => (
+              <li class="tag">{tag}</li>
+            ))}
+          </ul>
+        )
+      }
+      {
+        isEarlyPost && (
+          <p class="post-header__note">
+            An early post from {publishedYear}, written while I was learning. Some libraries and APIs have changed since.
+          </p>
+        )
+      }
+    </header>
+
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+
+  {
+    post.data.series && (
+      <aside class="container container--wide post-series" aria-label="The rest of the series">
+        <h2 class="section-title">{post.data.series.name}</h2>
+        <SeriesGrid currentPart={post.data.series.part} />
+      </aside>
+    )
+  }
+
+  <div class="container">
+    <p class="post-back"><a class="text-link-arrow" href="/writing/">← All writing</a></p>
+  </div>
+</Base>
+
+<style>
+  .post-header {
+    padding: 3.5rem 0 1.5rem;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .post-header__series {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin: 0 0 0.6rem;
+  }
+
+  .post-header h1 {
+    font-size: clamp(1.9rem, 4vw, 2.5rem);
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+    margin: 0 0 0.75rem;
+  }
+
+  .post-header .meta {
+    margin: 0 0 0.9rem;
+  }
+
+  .post-header__note {
+    margin: 1.25rem 0 0;
+    padding: 0.7rem 0.9rem;
+    border-radius: 8px;
+    background: var(--code-background);
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+
+  .post-series {
+    margin-top: 3rem;
+  }
+
+  .post-back {
+    margin-top: 3rem;
+  }
+</style>

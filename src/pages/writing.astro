@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import EntryList from '../components/EntryList.astro';
+import SeriesGrid from '../components/SeriesGrid.astro';
+import { getPostsNewestFirst, postUrl, type Post } from '../lib/content';
+
+const posts = await getPostsNewestFirst();
+const postsByYear = new Map<number, Post[]>();
+for (const post of posts) {
+  const year = post.data.date.getFullYear();
+  postsByYear.set(year, [...(postsByYear.get(year) ?? []), post]);
+}
+---
+
+<Base title="Writing" description="Writing by Purnasai Gudikandula on web extraction, self-healing systems, AI agents, LLMs and deep learning.">
+  <div class="container container--wide">
+    <header class="page-header">
+      <h1>Writing</h1>
+      <p>On web extraction, self-healing systems and AI agents, plus the deep learning tutorials I wrote when I started out.</p>
+    </header>
+  </div>
+
+  <section id="series" class="container container--wide">
+    <h2 class="section-title">Series · Machines That Read the Web</h2>
+    <SeriesGrid />
+  </section>
+
+  <div class="container container--wide">
+    {
+      [...postsByYear.entries()].map(([year, yearPosts]) => (
+        <section>
+          <h2 class="section-title">{year}</h2>
+          <EntryList
+            entries={yearPosts.map((post) => ({
+              url: postUrl(post),
+              title: post.data.title,
+              date: post.data.date,
+              description: post.data.description,
+              label: post.data.series ? `Part ${post.data.series.part} of 7` : undefined,
+            }))}
+          />
+        </section>
+      ))
+    }
+  </div>
+</Base>

@@ -1,0 +1,97 @@
+---
+import { formatDate } from '../lib/content';
+
+interface Entry {
+  url: string;
+  title: string;
+  date: Date;
+  description?: string;
+  label?: string;
+}
+
+interface Props {
+  entries: Entry[];
+  showDescriptions?: boolean;
+}
+
+const { entries, showDescriptions = true } = Astro.props;
+---
+
+<ul class="entry-list">
+  {
+    entries.map((entry) => (
+      <li class="entry">
+        <time class="entry__date" datetime={entry.date.toISOString()}>
+          {formatDate(entry.date)}
+        </time>
+        <div class="entry__body">
+          {entry.label && <span class="entry__label">{entry.label}</span>}
+          <a class="entry__title" href={entry.url}>
+            {entry.title}
+          </a>
+          {showDescriptions && entry.description && <p class="entry__description">{entry.description}</p>}
+        </div>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .entry-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .entry {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .entry:last-child {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .entry__date {
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    padding-top: 0.12rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .entry__label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 0.1rem;
+  }
+
+  .entry__title {
+    color: var(--text);
+    font-weight: 600;
+    text-decoration: none;
+    line-height: 1.4;
+  }
+
+  .entry__title:hover {
+    color: var(--accent);
+  }
+
+  .entry__description {
+    margin: 0.3rem 0 0;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 560px) {
+    .entry {
+      grid-template-columns: 1fr;
+      gap: 0.2rem;
+    }
+  }
+</style>
