@@ -1,16 +1,19 @@
-# main links links
-main:    
-  - title: "Blogs"
+# main links
+main:
+  - title: "Writing"
     url: /year-archive/
 
-  - title: "Papers"
-    url: /cv/
-  
-  - title: "learn"
+  - title: "Work"
+    url: /work/
+
+  - title: "Projects"
+    url: /projects/
+
+  - title: "Paper notes"
+    url: /paper-notes/
+
+  - title: "Learn"
     url: https://purnasai.github.io/sAI_Vault/
 
   - title: "Resume"
     url: /resume/
-
-  - title: "Projects"
-    url: /projects
