@@ -1,9 +1,8 @@
 ---
 title: "Fully Sharded Data Paralell"
-collection: talks
-permalink: /talks/fsdp
-excerpt: "Fit large model on small GPU<br/><img src='/assets/images/fsdp_img2.png'>"
 date: 2023-06-01
+description: "Fit large model on small GPU"
+image: "/assets/images/fsdp_img2.png"
 ---
 
 Fully Sharded Data Parallel is a kind of DDP(Distributed Data parallel) process.
@@ -56,17 +55,17 @@ https://huggingface.co/transformers/v4.9.2/_modules/index.html
 ```
 
 Mixed Precision:
-![](../assets/images/fsdp_img1.png)
+![](/assets/images/fsdp_img1.png)
 
 Mixed precision in FSDP:
-![](../assets/images/fsdp_img2.png)
+![](/assets/images/fsdp_img2.png)
 
 #### Details:
 - batch norm is automatically kept in fp32 for precision (overrides buffer policy, no user action needed).
 - local gradients during backprop are also always fp32 (automatic, no user action needed.)
 - Models are always saved in fp32 for max probability.
 
-![](../assets/images/fsdp_img3.png)
+![](/assets/images/fsdp_img3.png)
 
 The above automatically checks bf16 native and GPU support.
 
@@ -80,4 +79,4 @@ ShardingStrategy.NO_SHARD ## goes to DDP Mode
 #### Architecture: 
 Model replicas with only part of the parameters in run.
 
-![](../assets/images/fsdp_architecture.jpeg)
+![](/assets/images/fsdp_architecture.jpeg)

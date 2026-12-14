@@ -1,18 +1,17 @@
 ---
 title: "From Extractor to Web Agent: Understanding Any Website"
 date: 2026-12-14 14:07:00 +0530
-excerpt: |
-  <img src="/assets/images/machines_that_read_the_web/07/banner.png" alt="Machines That Read the Web, part 7 of 7: From Extractor to Web Agent: Understanding Any Website. A track of the seven parts: extraction (Learn, Chunk, Trust), self-healing (Notice, Heal, Check) and web agent (Agent), with part 7 highlighted." width="100%">
-
-  **Part 7 of 7 · Machines That Read the Web.** In this post, I am going to explore where all of this leads: from a system that reads a few fields from pages that look alike, to an agent that understands any website it lands on.
-header:
-  og_image: "/assets/images/machines_that_read_the_web/07/banner.png"
+description: "In this post, I am going to explore where all of this leads: from a system that reads a few fields from pages that look alike, to an agent that understands any website it lands on."
+image: "/assets/images/machines_that_read_the_web/07/banner.png"
 tags:
-  - AI Agents
-  - LLM
-  - Generative AI
-  - Artificial Intelligence
-  - Web Scraping
+  - "AI Agents"
+  - "LLM"
+  - "Generative AI"
+  - "Artificial Intelligence"
+  - "Web Scraping"
+series:
+  name: "Machines That Read the Web"
+  part: 7
 ---
 
 <img src="/assets/images/machines_that_read_the_web/07/banner.png" alt="Machines That Read the Web, part 7 of 7: From Extractor to Web Agent: Understanding Any Website. A track of the seven parts: extraction (Learn, Chunk, Trust), self-healing (Notice, Heal, Check) and web agent (Agent), with part 7 highlighted." width="100%">

@@ -1,3 +1,10 @@
+---
+title: "Artistic Neural Style Transfer with Pytorch"
+date: 2019-03-24
+description: "How neural style transfer works, from content and style reconstruction to the loss functions, with a PyTorch implementation."
+image: "/assets/images/styletrans/begin.png"
+---
+
 <p align="center" width="100%">
     <img width="50%" src="/assets/images/styletrans/begin.png">
 </p>

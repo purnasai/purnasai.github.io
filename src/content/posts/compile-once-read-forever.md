@@ -1,18 +1,17 @@
 ---
 title: "Compile Once, Read Forever: Teaching a System to Pull Data From Websites It Has Never Seen"
 date: 2026-12-14 14:01:00 +0530
-excerpt: |
-  <img src="/assets/images/machines_that_read_the_web/01/banner.png" alt="Machines That Read the Web, part 1 of 7: Compile Once, Read Forever: Teaching a System to Pull Data From Websites It Has Never Seen. A track of the seven parts: extraction (Learn, Chunk, Trust), self-healing (Notice, Heal, Check) and web agent (Agent), with part 1 highlighted." width="100%">
-
-  **Part 1 of 7 · Machines That Read the Web.** For the past year, I have been building a system that reads websites it has never seen before.
-header:
-  og_image: "/assets/images/machines_that_read_the_web/01/banner.png"
+description: "For the past year, I have been building a system that reads websites it has never seen before."
+image: "/assets/images/machines_that_read_the_web/01/banner.png"
 tags:
-  - Web Scraping
-  - LLM
-  - Artificial Intelligence
-  - Data Engineering
-  - Python
+  - "Web Scraping"
+  - "LLM"
+  - "Artificial Intelligence"
+  - "Data Engineering"
+  - "Python"
+series:
+  name: "Machines That Read the Web"
+  part: 1
 ---
 
 <img src="/assets/images/machines_that_read_the_web/01/banner.png" alt="Machines That Read the Web, part 1 of 7: Compile Once, Read Forever: Teaching a System to Pull Data From Websites It Has Never Seen. A track of the seven parts: extraction (Learn, Chunk, Trust), self-healing (Notice, Heal, Check) and web agent (Agent), with part 1 highlighted." width="100%">

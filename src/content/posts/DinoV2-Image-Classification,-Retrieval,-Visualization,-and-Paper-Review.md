@@ -1,3 +1,10 @@
+---
+title: "DinoV2-Image Classification, Retrieval, Visualization, and Paper Review"
+date: 2023-06-01
+description: "A review of the DINOv2 paper, with code for PCA feature visualisation, image classification and image retrieval using its features."
+image: "/assets/images/dino_pca_features.png"
+---
+
 <p align="center" width="100%">
     <img width="50%" src="/assets/images/dino_pca_features.png">
 </p>

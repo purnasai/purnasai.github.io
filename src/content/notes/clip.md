@@ -1,9 +1,8 @@
 ---
 title: "Contrastive Language Image Pretraining (CLIP)"
-collection: talks
-permalink: /talks/clip
-excerpt: "Image & Text as single Multimodality Embedding space."
 date: 2023-05-10
+description: "Image & Text as single Multimodality Embedding space."
+image: "/assets/images/Clip_img1.png"
 ---
 
 Learning Transferable visual Models from Natural Language supervision
@@ -30,7 +29,7 @@ Both the above approaches try to predict the exact words of the text accompanyin
 
 We started with BOW encoding baseline, later swapped the predictive objective(loss function) with contrastive objective. 
 
-![](../assets/images/Clip_img1.png)
+![](/assets/images/Clip_img1.png)
 
 Clip is trained to predict which of the NxN possible(image-text) pairings occured for a given N(image/text). To do this authors made clip to learn Multi-Modal embedding space by jointly training an Image Encoder & Text Encoder to Maximize the Cosine similarity of Image & Text.
 

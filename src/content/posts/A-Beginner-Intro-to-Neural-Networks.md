@@ -1,3 +1,10 @@
+---
+title: "A Beginner Intro to Neural Networks"
+date: 2019-03-22
+description: "A beginner's guide to neural networks: layers, a single neuron, activation functions, forward propagation and backpropagation."
+image: "/assets/images/nn/nn.gif"
+---
+
 <p align="center" width="100%">
     <img width="50%" src="/assets/images/nn/nn.gif">
 </p>

@@ -1,3 +1,10 @@
+---
+title: "A Beginner Intro to Convolutional Neural Networks"
+date: 2019-03-23
+description: "A beginner's guide to convolutional neural networks: why they work for images, convolution and filters, ReLU, pooling, and the classification stage."
+image: "/assets/images/cnn/cnn.png"
+---
+
 <p align="center" width="100%">
     <img width="50%" src="/assets/images/cnn/cnn.png">
 </p>

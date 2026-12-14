@@ -1,8 +1,8 @@
 ---
 title: "Generative Image to Text - with Single Image Encoder & Single Image Decoder"
-collection: talks
-permalink: /talks/GenerativeImagetoTexttransformer
 date: 2023-06-18
+description: "Existing works had complex structures like multiple encoders and decoders, also they depend on external object taggers/detectors and OCR."
+image: "/assets/images/git_img1.png"
 ---
 
 <p align="center" width="100%">
@@ -15,7 +15,7 @@ GIT uses Single Image encoder and Single Text decoder & increased pre-training d
 
 The pre-training task is to just map the input image to entire associated text description with the language modelling objective.
 
-![](../assets/images/git_img2.png)
+![](/assets/images/git_img2.png)
 The Image Encoder is a SWIN like Vision Transformer pre-trained on massive image-text pairs(0.8Billion) based on the Contrastive task. This eliminated the Dependency on Object-detectors. For VQA, the input question is treated as a text prefix(check architecture), and the answer is generated in an auto-regressive way.
 
 SOTA performance on video tasks as well without Video-Dedicated encoders.

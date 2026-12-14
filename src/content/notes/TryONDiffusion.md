@@ -1,14 +1,13 @@
 ---
 title: "TryONDiffusion Paper summary"
-collection: talks
-permalink: /talks/TryONDiffusion
-excerpt: "A Tale of 2 U-Nets with Cross-Attention Communication"
 date: 2023-06-17
+description: "A Tale of 2 U-Nets with Cross-Attention Communication"
+image: "/assets/images/tryondiffusion_img1.png"
 ---
 
 A tale of 2 U-Nets communicating through Cross-attention.
 
-![](../assets/images/tryondiffusion_img1.png)
+![](/assets/images/tryondiffusion_img1.png)
 
 ### input-output
 Two images- person & Garment of Choice  --> Image with Garment on person.
@@ -37,7 +36,7 @@ using the same network to perform warping and blending allows the two processes 
 
 Specifically, Parallel-UNet based diffusion is used for 128×128 and 256×256 resolutions. The 256×256 result is then fed to a super-resolution diffusion network to create the final 1024×1024 image.
 
-![](../assets/images/tryondiffusion_img2.png)
+![](/assets/images/tryondiffusion_img2.png)
 
 ### Why not GANs:
 Unlike GANs, Diffusion models have better training stability and mode coverage. They are proved SOTA models for super-resolution, colorization, novel-view synthesis and text-to-image generation.

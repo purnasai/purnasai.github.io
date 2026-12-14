@@ -1,8 +1,7 @@
 ---
 title: "MarkupLM- LayoutLM for HTML Pages"
-collection: talks
-permalink: /talks/MarkupLM
 date: 2023-06-17
+description: "Multimodal pretraining with text, image, and layout made progress in recent times. One uses 2D positional information i.e. BBoxes to identify the position of text in the layout. For the Large no of…"
 ---
 
 Multimodal pretraining with text, image, and layout made progress in recent times. One uses 2D positional information i.e. BBoxes to identify the position of text in the layout. For the Large no of digital documents with consistent changes in layouts, existing models are not working. 
@@ -18,7 +17,7 @@ MarkupLM with 4 input embedding layers:
 - 1D position embedding <-- represents only sequence order information.
 - Segment embedding <-- for Downstream tasks.
 
-![](../assets/images/markuplm_img1.png)
+![](/assets/images/markuplm_img1.png)
 The Xpath(XML path) embedding layer herein above is the replacement for the 2D position embeddings(bbox) in the layoutLM model. 
 
 #### Pretraining Strategies:

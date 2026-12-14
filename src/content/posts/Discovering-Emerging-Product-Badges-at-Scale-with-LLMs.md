@@ -1,17 +1,13 @@
 ---
 title: "Discovering Emerging Product Badges at Scale with LLMs"
 date: 2026-06-14 10:00:00 +0530
-excerpt: |
-  <img src="/assets/images/llms_pdp_badges/sample0.png" alt="Product detail page with merchandising badges" width="60%">
-
-  A batch pipeline that surfaces newly introduced product badges across large e-commerce corpora before XPath rules and CSS selectors silently break. The LLM does not replace the crawler; it classifies a small set of candidate lines found cheaply across the store.
-header:
-  og_image: "/assets/images/llms_pdp_badges/sample0.png"
+description: "A batch pipeline that surfaces newly introduced product badges across large e-commerce corpora before XPath rules and CSS selectors silently break. The LLM does not replace the crawler; it classifies…"
+image: "/assets/images/llms_pdp_badges/sample0.png"
 tags:
-  - LLM
-  - Web Scraping
-  - E-commerce
-  - Data Engineering
+  - "LLM"
+  - "Web Scraping"
+  - "E-commerce"
+  - "Data Engineering"
 ---
 
 <p align="center" width="100%">

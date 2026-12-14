@@ -1,3 +1,10 @@
+---
+title: "Recurrent Neural Networks and LSTM explained"
+date: 2019-03-28
+description: "Why feed-forward networks struggle with sequences, the types of RNN, and how LSTM gates fix vanishing gradients."
+image: "/assets/images/nnimage.gif"
+---
+
 <p align="center" width="100%">
     <img width="50%" src="/assets/images/nnimage.gif">
 </p>

@@ -1,18 +1,17 @@
 ---
 title: "Where Does This Value Live? Breaking a Web Page Into Chunks Before Reading It"
 date: 2026-12-14 14:02:00 +0530
-excerpt: |
-  <img src="/assets/images/machines_that_read_the_web/02/banner.png" alt="Machines That Read the Web, part 2 of 7: Where Does This Value Live? Breaking a Web Page Into Chunks Before Reading It. A track of the seven parts: extraction (Learn, Chunk, Trust), self-healing (Notice, Heal, Check) and web agent (Agent), with part 2 highlighted." width="100%">
-
-  **Part 2 of 7 · Machines That Read the Web.** In this post, I am going to explore how my system decides *where* on a page to look before it decides *what* to extract.
-header:
-  og_image: "/assets/images/machines_that_read_the_web/02/banner.png"
+description: "In this post, I am going to explore how my system decides where on a page to look before it decides what to extract."
+image: "/assets/images/machines_that_read_the_web/02/banner.png"
 tags:
-  - Web Scraping
-  - Data Extraction
-  - Machine Learning
-  - LLM
-  - Python
+  - "Web Scraping"
+  - "Data Extraction"
+  - "Machine Learning"
+  - "LLM"
+  - "Python"
+series:
+  name: "Machines That Read the Web"
+  part: 2
 ---
 
 <img src="/assets/images/machines_that_read_the_web/02/banner.png" alt="Machines That Read the Web, part 2 of 7: Where Does This Value Live? Breaking a Web Page Into Chunks Before Reading It. A track of the seven parts: extraction (Learn, Chunk, Trust), self-healing (Notice, Heal, Check) and web agent (Agent), with part 2 highlighted." width="100%">

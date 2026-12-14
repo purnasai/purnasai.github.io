@@ -1,18 +1,17 @@
 ---
 title: "Trust, but Check: Measuring Healing Honestly, and Keeping a Person in the Loop"
 date: 2026-12-14 14:06:00 +0530
-excerpt: |
-  <img src="/assets/images/machines_that_read_the_web/06/banner.png" alt="Machines That Read the Web, part 6 of 7: Trust, but Check: Measuring Healing Honestly, and Keeping a Person in the Loop. A track of the seven parts: extraction (Learn, Chunk, Trust), self-healing (Notice, Heal, Check) and web agent (Agent), with part 6 highlighted." width="100%">
-
-  **Part 6 of 7 · Machines That Read the Web.** In this post, I am going to explore two things: how to measure self-healing without fooling yourself, and why every fix my system proposes still waits for a person.
-header:
-  og_image: "/assets/images/machines_that_read_the_web/06/banner.png"
+description: "In this post, I am going to explore two things: how to measure self-healing without fooling yourself, and why every fix my system proposes still waits for a person."
+image: "/assets/images/machines_that_read_the_web/06/banner.png"
 tags:
-  - MLOps
-  - Machine Learning
-  - Data Science
-  - LLM
-  - Artificial Intelligence
+  - "MLOps"
+  - "Machine Learning"
+  - "Data Science"
+  - "LLM"
+  - "Artificial Intelligence"
+series:
+  name: "Machines That Read the Web"
+  part: 6
 ---
 
 <img src="/assets/images/machines_that_read_the_web/06/banner.png" alt="Machines That Read the Web, part 6 of 7: Trust, but Check: Measuring Healing Honestly, and Keeping a Person in the Loop. A track of the seven parts: extraction (Learn, Chunk, Trust), self-healing (Notice, Heal, Check) and web agent (Agent), with part 6 highlighted." width="100%">

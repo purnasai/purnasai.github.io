@@ -1,3 +1,10 @@
+---
+title: "Deep view on Transfer learning with Image classification Pytorch"
+date: 2019-03-22
+description: "What transfer learning is, when to use a pre-trained network as a feature extractor or fine-tune it, and an image classification example in PyTorch."
+image: "/assets/images/Deepview/img.png"
+---
+
 <p align="center" width="100%">
     <img width="50%" src="/assets/images/Deepview/img.png">
 </p>

@@ -1,3 +1,10 @@
+---
+title: "With GAN’s World’s first AI generated painting to recent advancement of NVIDIA"
+date: 2018-12-14
+description: "From the first AI-generated painting sold at auction to NVIDIA's recent results: how GANs work, the maths behind them, and where they are used."
+image: "/assets/images/gan/pic.jpg"
+---
+
 <p align="center" width="100%">
     <img width="50%" src="/assets/images/gan/pic.jpg">
 </p>

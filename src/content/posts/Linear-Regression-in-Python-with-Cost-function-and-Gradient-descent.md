@@ -1,3 +1,10 @@
+---
+title: "Linear Regression in Python with Cost function and Gradient descent"
+date: 2019-02-08
+description: "Linear regression from the ground up: the equation, the cost function and gradient descent, with Python code."
+image: "/assets/images/Lr/chart.png"
+---
+
 <p align="center" width="100%">
     <img width="50%" src="/assets/images/Lr/chart.png">
 </p>

@@ -1,9 +1,8 @@
 ---
 title: "CLIP for Segmentation CLIPSEG"
-collection: talks
-permalink: /talks/clipseg
-excerpt: "Segmentation using CLIPs Multimodality Embedding space & a Conditinal Decoder"
 date: 2023-05-25
+description: "Segmentation using CLIPs Multimodality Embedding space & a Conditinal Decoder"
+image: "/assets/images/Clipseg_img1.png"
 ---
 
 Image segmentation using Text and Image Prompts. 
@@ -28,7 +27,7 @@ Bucher et al trained a DeeplabV3 network to synthesize artificial, pixel-wise fe
 
 - Clip Extensions: CLIP was combined with GAN to modify images based on text prompt and in robotics to generalize to unseen objects in manipulation tasks. In original CLIP papers, it is found that the Design of prompts matter for downstream tasks.
 
-![](../assets/images/Clipseg_img1.png)
+![](/assets/images/Clipseg_img1.png)
 
 DECoder Architecture:
 Simple transformer based decoder, which has U-Net inspired skip connections to the CLIP Encoder that allow decoder to be compact. so we have only 1,122,305 trainable parameters when D=64.

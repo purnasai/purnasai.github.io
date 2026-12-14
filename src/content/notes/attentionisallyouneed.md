@@ -1,8 +1,8 @@
 ---
 title: "Attention is All You Need - Birth Of Modern AI"
-collection: talks
-permalink: /talks/attentionisallyouneed
 date: 2023-05-03
+description: "This is more of my understanding of Transformers rather than the paper summary."
+image: "/assets/images/attention_img1.png"
 ---
 
 This is more of my understanding of Transformers rather than the paper summary.
@@ -21,7 +21,7 @@ The usage of **keep | Delete | update gates** in LSTM makes sequence processing 
 ### Modern NLP:
 
 
-![](../assets/images/attention_img1.png)
+![](/assets/images/attention_img1.png)
 
 #### Step1: Input Embeddings
 input Text/sequence --> Each word is tokenized into sub tokens(like BERT using word piece tokenization, so we can match most text, even if it is not in learned text vocabulary.) --> Each sub token assigned a number(input ID) from the vocabulary --> each input ID is again given an embedding of 512 dimensions. 
@@ -29,19 +29,19 @@ input Text/sequence --> Each word is tokenized into sub tokens(like BERT using w
 #### Step2: Positional Encoding:
 it represents a pattern. sin & cos trigonometric functions are used to add a piece of positional information to the input embeddings. this lets the model know the position of each word in the entire sentence.
 
-![](../assets/images/attention_img2.png)
+![](/assets/images/attention_img2.png)
 
 #### step3: Attention(Scaled dot product attention)
 Let's say the given input text is a query(Q) with dimensions 10x512, representing 10 words and each word with 512 dimension embeddings. it is multiplied with K^T, i.e Key Transpose of 512x10, gives 10x10 after multiplied. The Dot product is applied here. 
-![](../assets/images/attention_img3.png)
+![](/assets/images/attention_img3.png)
 This dot product is divided by square root(512) or Scaled & multiplied with Value again, gives Attention mechanism.
 
- ![attn | left | 300x300](../assets/images/attention_img4.png)
+ ![attn | left | 300x300](/assets/images/attention_img4.png)
  We compute the dot products of the query with all keys, divide each by √dk, and apply a softmax function to obtain the weights on the values. This dot product tells which word embedding is close to other word embeddings, the higher the score higher the agreement. 
  
  Dot-product attention is much faster and more space-efficient in practice since it can be implemented using highly optimized matrix multiplication code. 
 
-![im|500x400](../assets/images/attention_img5.png)
+![im|500x400](/assets/images/attention_img5.png)
 
 
 we get weights from scores that we got from the dot product. we apply softmax and normalize them.
@@ -50,9 +50,9 @@ Why do we multiply with values?
 because values are original word vectors and we multiply them with results from softmax, which are weights that were learned from softmax & dot product of q,k. So when we multiply W with V again, we are attaching weight information to V.  This step is what introduces context.
 
 Attention is a function similar to a "Soft Lookup" in (Query, Key, Value) Dictionary.
-![](../assets/images/attention_img6.png)
+![](/assets/images/attention_img6.png)
 More to it:
-![](../assets/images/attention_img7.png)
+![](/assets/images/attention_img7.png)
 
 We suspect that for large values of dk, the dot products grow large in magnitude, pushing the softmax function into regions where it has extremely small gradients 4 . To counteract this effect, we scale the dot products by √dk .
 
@@ -61,7 +61,7 @@ all the 3 (Q, k, V) are multiplied with respective Weights(W), which are trained
 
 The dimensionality of the weight matrix is 64, while the input dimension is 512. this is an architectural choice.  Now we split these 3 prime weights (Q, K, V) into parts by dimensions. so that all 4 heads see the part of embedding of each word, which means each head will see the full sentences, but different aspects of the same words w.r.t to other words.
 
-![](../assets/images/attention_img8.png)
+![](/assets/images/attention_img8.png)
 
 #### Encoder:
 stack of N=6 identical layers. 2 sublayers again. MHSA(Multiheadselfattention)+ FFN(Fully connected feedforward network). A skip connection for these 2 sublayers with Layer norm. The Encoder output is a heavily processed, high-level, contextualized version of the input text. this has nothing to do with the requested output yet & is only half part of the game.
@@ -74,7 +74,7 @@ This masking, combined with the fact that the output embeddings are offset by on
 #### Position-wise feed-forward network:
 The second sublayer in the Encoder and decoder blocks.
 
-![](../assets/images/attention_img9.png)
+![](/assets/images/attention_img9.png)
 
 #### Applications of Attention in the model:
 - Queries come from the previous decoder layer & Memory keys and values come from the output of the encoder. 
@@ -96,7 +96,7 @@ All made these components powerful:
 - multiple heads attention<- parallelized, reduced computation, context calculation.
 
 Various Versions of Transformers:
-![](../assets/images/attention_img10.png)
+![](/assets/images/attention_img10.png)
 
 This will be continuously updated as I learn.
 
