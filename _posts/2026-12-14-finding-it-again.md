@@ -5,6 +5,8 @@ excerpt: |
   <img src="/assets/images/machines_that_read_the_web/05/banner.png" alt="Machines That Read the Web, part 5 of 7: Finding It Again: How Rules Heal Themselves After a Redesign. A track of the seven parts: extraction (Learn, Chunk, Trust), self-healing (Notice, Heal, Check) and web agent (Agent), with part 5 highlighted." width="100%">
 
   **Part 5 of 7 · Machines That Read the Web.** In this post, I am going to explore what my system does after it notices that a rule has broken: how it finds the same field again on a redesigned page, how often it gets that right, and when it refuses to guess.
+header:
+  og_image: "/assets/images/machines_that_read_the_web/05/banner.png"
 tags:
   - Self Healing
   - Web Scraping

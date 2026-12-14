@@ -5,6 +5,8 @@ excerpt: |
   <img src="/assets/images/machines_that_read_the_web/01/banner.png" alt="Machines That Read the Web, part 1 of 7: Compile Once, Read Forever: Teaching a System to Pull Data From Websites It Has Never Seen. A track of the seven parts: extraction (Learn, Chunk, Trust), self-healing (Notice, Heal, Check) and web agent (Agent), with part 1 highlighted." width="100%">
 
   **Part 1 of 7 · Machines That Read the Web.** For the past year, I have been building a system that reads websites it has never seen before.
+header:
+  og_image: "/assets/images/machines_that_read_the_web/01/banner.png"
 tags:
   - Web Scraping
   - LLM

@@ -5,6 +5,8 @@ excerpt: |
   <img src="/assets/images/machines_that_read_the_web/03/banner.png" alt="Machines That Read the Web, part 3 of 7: A Rule That Works Once Isn't a Rule: Testing, Trusting and Refusing. A track of the seven parts: extraction (Learn, Chunk, Trust), self-healing (Notice, Heal, Check) and web agent (Agent), with part 3 highlighted." width="100%">
 
   **Part 3 of 7 · Machines That Read the Web.** In this post, I am going to explore the step between "the system found the value" and "the system trusts the rule".
+header:
+  og_image: "/assets/images/machines_that_read_the_web/03/banner.png"
 tags:
   - Data Engineering
   - LLM
