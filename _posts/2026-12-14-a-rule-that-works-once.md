@@ -1,7 +1,10 @@
 ---
 title: "A Rule That Works Once Isn't a Rule: Testing, Trusting and Refusing"
-date: 2026-12-14 10:03:00 +0530
-excerpt: "In this post, I am going to explore the step between \"the system found the value\" and \"the system trusts the rule\"."
+date: 2026-12-14 14:03:00 +0530
+excerpt: |
+  <img src="/assets/images/machines_that_read_the_web/03/banner.png" alt="Machines That Read the Web, part 3 of 7: A Rule That Works Once Isn't a Rule: Testing, Trusting and Refusing. A track of the seven parts: extraction (Learn, Chunk, Trust), self-healing (Notice, Heal, Check) and web agent (Agent), with part 3 highlighted." width="100%">
+
+  **Part 3 of 7 · Machines That Read the Web.** In this post, I am going to explore the step between "the system found the value" and "the system trusts the rule".
 tags:
   - Data Engineering
   - LLM
@@ -9,6 +12,8 @@ tags:
   - Software Engineering
   - Web Scraping
 ---
+
+<img src="/assets/images/machines_that_read_the_web/03/banner.png" alt="Machines That Read the Web, part 3 of 7: A Rule That Works Once Isn't a Rule: Testing, Trusting and Refusing. A track of the seven parts: extraction (Learn, Chunk, Trust), self-healing (Notice, Heal, Check) and web agent (Agent), with part 3 highlighted." width="100%">
 
 *Part 3 of 7 in "Machines That Read the Web"*
 
@@ -216,3 +221,15 @@ Next: [Part 4: Websites Change: Noticing When a Rule Has Quietly Broken](/websit
 Thank you for being here.
 
 Comment down your views. If you find any mistakes, I will update the blog. Do follow and share.
+
+---
+
+**Machines That Read the Web, the full series:**
+
+1. [Compile Once, Read Forever: Teaching a System to Pull Data From Websites It Has Never Seen](/compile-once-read-forever/)
+2. [Where Does This Value Live? Breaking a Web Page Into Chunks Before Reading It](/where-does-this-value-live/)
+3. **A Rule That Works Once Isn't a Rule: Testing, Trusting and Refusing** (you are here)
+4. [Websites Change: Noticing When a Rule Has Quietly Broken](/websites-change/)
+5. [Finding It Again: How Rules Heal Themselves After a Redesign](/finding-it-again/)
+6. [Trust, but Check: Measuring Healing Honestly, and Keeping a Person in the Loop](/measuring-healing-honestly/)
+7. [From Extractor to Web Agent: Understanding Any Website](/from-extractor-to-web-agent/)

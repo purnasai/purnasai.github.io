@@ -1,7 +1,10 @@
 ---
 title: "From Extractor to Web Agent: Understanding Any Website"
-date: 2026-12-14 10:07:00 +0530
-excerpt: "In this post, I am going to explore where all of this leads: from a system that reads a few fields from pages that look alike, to an agent that understands any website it lands on."
+date: 2026-12-14 14:07:00 +0530
+excerpt: |
+  <img src="/assets/images/machines_that_read_the_web/07/banner.png" alt="Machines That Read the Web, part 7 of 7: From Extractor to Web Agent: Understanding Any Website. A track of the seven parts: extraction (Learn, Chunk, Trust), self-healing (Notice, Heal, Check) and web agent (Agent), with part 7 highlighted." width="100%">
+
+  **Part 7 of 7 · Machines That Read the Web.** In this post, I am going to explore where all of this leads: from a system that reads a few fields from pages that look alike, to an agent that understands any website it lands on.
 tags:
   - AI Agents
   - LLM
@@ -9,6 +12,8 @@ tags:
   - Artificial Intelligence
   - Web Scraping
 ---
+
+<img src="/assets/images/machines_that_read_the_web/07/banner.png" alt="Machines That Read the Web, part 7 of 7: From Extractor to Web Agent: Understanding Any Website. A track of the seven parts: extraction (Learn, Chunk, Trust), self-healing (Notice, Heal, Check) and web agent (Agent), with part 7 highlighted." width="100%">
 
 *Part 7 of 7 in "Machines That Read the Web"*
 
@@ -244,3 +249,15 @@ Control, visibility and observability. That is what I want from a system that re
 Thank you for being here, and for reading the whole series.
 
 Comment down your views. If you find any mistakes, I will update the blog. Do follow and share.
+
+---
+
+**Machines That Read the Web, the full series:**
+
+1. [Compile Once, Read Forever: Teaching a System to Pull Data From Websites It Has Never Seen](/compile-once-read-forever/)
+2. [Where Does This Value Live? Breaking a Web Page Into Chunks Before Reading It](/where-does-this-value-live/)
+3. [A Rule That Works Once Isn't a Rule: Testing, Trusting and Refusing](/a-rule-that-works-once/)
+4. [Websites Change: Noticing When a Rule Has Quietly Broken](/websites-change/)
+5. [Finding It Again: How Rules Heal Themselves After a Redesign](/finding-it-again/)
+6. [Trust, but Check: Measuring Healing Honestly, and Keeping a Person in the Loop](/measuring-healing-honestly/)
+7. **From Extractor to Web Agent: Understanding Any Website** (you are here)
